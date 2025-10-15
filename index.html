@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+
+  <title>Prompts</title>
+</head>
+
+<body>
+  <div class="app">
+    <button class="icon-button open-toggle" id="btnOpen" aria-controls="sidebar" aria-expanded="false">
+      <img src="assets/open.svg" alt="Abrir Menu" class="icon" />
+    </button>
+
+    <aside class="sidebar" id="sidebar" hidden>
+      <header class="sidebar-header">
+        <img src="assets/logo.svg" alt="Logo" class="logo" />
+
+        <button class="icon-button" id="btnCollapse" aria-label="Fechar menu" aria-controls="sidebar"
+          aria-expanded="true">
+          <img src="assets/collapse.svg" alt="Fechar Menu" class="icon" />
+        </button>
+      </header>
+
+      <div class="sidebar-content">
+        <div class="search-container">
+          <div class="search-input">
+            <input type="text" id="search-input" placeholder="Buscar por título" aria-label="Buscar por título" />
+          </div>
+          <button type="button" id="btn-new" class="btn-new-prompt">Novo prompt</button>
+        </div>
+
+        <ul class="prompt-list" id="prompt-list">
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <button id="btn-copy" class="btn-copy" aria-label="Copiar">
+          <span class="icon-box" aria-hidden="true">
+            <!-- Inline SVG uses currentColor so it matches text color -->
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M7 3H17C18.1046 3 19 3.89543 19 5V15" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="btn-text">Copiar</span>
+        </button>
+
+        <button class="btn-primary btn w-150" id="btn-save">Salvar</button>
+        <!-- ARIA live region for screen reader feedback -->
+        <div id="sr-live" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+      </header>
+
+      <div data-placeholder="Titulo do prompt" class="editable-wrapper" id="title-wrapper">
+
+        <h1
+         id="prompt-title"
+         class="prompt-title"
+         contenteditable="true"
+         aria-label="Título do prompt"
+         title="Título do prompt"
+        ></h1>
+      </div>
+
+      <div data-placeholder="Conteudo do prompt..." class="editable-wrapper" id="content-wrapper">
+        <div id="prompt-content" class="prompt-content" contenteditable="true">
+         
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
